@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mertrent — Car rental at Skopje Airport</title>
+  <meta name="description" content="Rent a car at Skopje Airport with Mertrent. Meet and greet in arrivals, clear daily prices, and help in English, Turkish, and Macedonian.">
+  <meta name="theme-color" content="#102033">
+  <meta property="og:title" content="Mertrent — Car rental at Skopje Airport">
+  <meta property="og:description" content="Meet and greet at Skopje Airport. Clear daily prices. English, Turkish, and Macedonian.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://images.weserv.nl">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRental",
+    "name": "Mertrent",
+    "url": "./",
+    "image": "assets/logo.svg",
+    "telephone": "+38970000000",
+    "email": "hello@mertrent.mk",
+    "currenciesAccepted": "EUR, MKD",
+    "paymentAccepted": "Cash, Credit Card",
+    "openingHours": "Mo-Su 00:00-23:59",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Arrivals hall, Skopje International Airport",
+      "addressLocality": "Petrovec",
+      "postalCode": "1043",
+      "addressCountry": "MK"
+    },
+    "areaServed": "Skopje International Airport"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="bar wrap">
+      <a class="logo" href="#top" aria-label="Mertrent">
+        <img src="assets/logo.svg" alt="" width="36" height="36">
+        <span class="word">mert<span>rent</span></span>
+      </a>
+      <div class="bar-actions">
+        <div class="langs" role="group" aria-label="Language" data-i18n-aria="lang.label">
+          <button type="button" data-set-lang="en" lang="en">EN</button>
+          <button type="button" data-set-lang="tr" lang="tr">TR</button>
+          <button type="button" data-set-lang="mk" lang="mk">МК</button>
+        </div>
+        <button type="button" class="burger" id="burger" aria-expanded="false" aria-label="Open menu" data-i18n-aria="nav.menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="#fleet" data-i18n="nav.fleet">Cars</a>
+        <a href="#how" data-i18n="nav.how">How it works</a>
+        <a href="#airport" data-i18n="nav.airport">Airport</a>
+        <a href="#faq" data-i18n="nav.faq">Questions</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <button type="button" class="nav-book" id="navBook" data-i18n="nav.book">Book</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker" data-i18n="hero.kicker">Skopje Airport · SKP</p>
+          <h1 data-i18n="hero.title">Keys ready when you land.</h1>
+          <p class="lede" data-i18n="hero.lede">We meet you in the arrivals hall with a clean car and the price shown here. English, Turkish, and Macedonian.</p>
+        </div>
+        <div class="book-card">
+          <div class="place-lock">
+            <span data-i18n="book.placeLabel">Pickup and return</span>
+            <strong data-i18n="book.place">Skopje Airport (SKP)</strong>
+          </div>
+          <div class="when">
+            <div class="pair">
+              <label class="field"><span data-i18n="book.pickup">Pickup</span>
+                <input id="heroPickupDate" type="date" required>
+              </label>
+              <label class="field"><span data-i18n="book.time">Time</span>
+                <input id="heroPickupTime" type="time" value="10:00">
+              </label>
+            </div>
+            <div class="pair">
+              <label class="field"><span data-i18n="book.return">Return</span>
+                <input id="heroReturnDate" type="date" required>
+              </label>
+              <label class="field"><span data-i18n="book.time">Time</span>
+                <input id="heroReturnTime" type="time" value="10:00">
+              </label>
+            </div>
+          </div>
+          <div class="stack">
+            <label class="field"><span data-i18n="book.car">Car</span>
+              <select id="heroCar"></select>
+            </label>
+          </div>
+          <div id="heroEstimate" class="estimate" aria-live="polite"></div>
+          <button type="button" class="btn btn-primary btn-block" id="heroBook" data-i18n="book.cta">Book this pickup</button>
+        </div>
+        <ul class="trust">
+          <li data-i18n="hero.t1">Meet in arrivals</li>
+          <li data-i18n="hero.t2">No hidden daily fees</li>
+          <li data-i18n="hero.t3">MK · EN · TR</li>
+          <li data-i18n="hero.t4">Free cancel, 24h</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="fleet">
+      <div class="wrap">
+        <div class="intro">
+          <p class="kicker" data-i18n="fleet.kicker">The cars</p>
+          <h2 data-i18n="fleet.title">At the airport, ready to go</h2>
+          <p class="lede" data-i18n="fleet.lede">Every car is picked up and returned at Skopje Airport. You get that model, or a similar one in the same class.</p>
+          <div class="pills">
+            <span class="pill" data-i18n="fleet.winter">Winter tyres 15 Nov – 15 Mar</span>
+            <span class="pill" data-i18n="fleet.fuel">Full-to-full fuel</span>
+          </div>
+        </div>
+        <div class="filters" role="toolbar">
+          <button type="button" data-filter="all" data-i18n="fleet.all">All</button>
+          <button type="button" data-filter="economy" data-i18n="fleet.economy">Economy</button>
+          <button type="button" data-filter="comfort" data-i18n="fleet.comfort">Comfort</button>
+          <button type="button" data-filter="suv" data-i18n="fleet.suv">SUV</button>
+          <button type="button" data-filter="premium" data-i18n="fleet.premium">Premium</button>
+          <button type="button" data-filter="van" data-i18n="fleet.van">Van</button>
+          <button type="button" data-filter="auto" data-i18n="fleet.auto">Automatic</button>
+        </div>
+        <p class="count" id="fleetCount" aria-live="polite"></p>
+        <div class="grid" id="fleetGrid"></div>
+        <p class="hint" data-i18n="fleet.fx">Denar amounts use about 61.5 denars per euro and are only a guide. Pay in euro or denar.</p>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="wrap">
+        <div class="intro">
+          <p class="kicker" data-i18n="why.kicker">Why Mertrent</p>
+          <h2 data-i18n="why.title">Simple on the day you land</h2>
+        </div>
+        <div class="why">
+          <article>
+            <h3 data-i18n="why.1t">We meet you inside</h3>
+            <p data-i18n="why.1p">After passport control, look for the Mertrent board with your name. We walk you to the car.</p>
+          </article>
+          <article>
+            <h3 data-i18n="why.2t">The daily price stays put</h3>
+            <p data-i18n="why.2p">Basic cover, the airport meet, and 300 km a day are in the rate. The deposit is shown before you send the request.</p>
+          </article>
+          <article>
+            <h3 data-i18n="why.3t">Three languages</h3>
+            <p data-i18n="why.3p">Macedonian, English, and Turkish — on this page, on WhatsApp, and at the desk.</p>
+          </article>
+          <article>
+            <h3 data-i18n="why.4t">A late flight is fine</h3>
+            <p data-i18n="why.4p">Leave the flight number. If you land late, including at night, we still meet you.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="intro">
+          <p class="kicker" data-i18n="steps.kicker">How it works</p>
+          <h2 data-i18n="steps.title">Three steps, then the keys</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3 data-i18n="steps.1t">Pick a car and dates</h3>
+            <p data-i18n="steps.1p">Choose pickup and return. The total updates before you type your name.</p>
+          </li>
+          <li>
+            <h3 data-i18n="steps.2t">Send your flight</h3>
+            <p data-i18n="steps.2p">WhatsApp or email is how the request reaches us. We reply to confirm.</p>
+          </li>
+          <li>
+            <h3 data-i18n="steps.3t">Meet in arrivals</h3>
+            <p data-i18n="steps.3p">We check the licence, take the deposit, and hand you the keys.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="airport">
+      <div class="wrap airport-grid">
+        <div>
+          <p class="kicker" data-i18n="airport.kicker">Find us</p>
+          <h2 data-i18n="airport.title">Arrivals hall, Skopje Airport</h2>
+          <p class="lede" data-i18n="airport.lede">Skopje International Airport, also called Alexander the Great, in Petrovec. Pickup and return are only here.</p>
+          <ol class="arrive">
+            <li data-i18n="airport.s1">Land, pass control, and walk into the arrivals hall.</li>
+            <li data-i18n="airport.s2">Find the Mertrent sign with your name.</li>
+            <li data-i18n="airport.s3">We finish the papers and walk with you to the car.</li>
+          </ol>
+          <dl class="facts">
+            <div>
+              <dt data-i18n="airport.where">Address</dt>
+              <dd data-i18n="airport.address">Arrivals hall, Skopje International Airport, 1043 Petrovec, North Macedonia</dd>
+            </div>
+            <div>
+              <dt data-i18n="airport.when">Hours</dt>
+              <dd data-i18n="airport.hours">Every day, day and night</dd>
+            </div>
+            <div>
+              <dt data-i18n="airport.pay">Payment</dt>
+              <dd data-i18n="airport.payText">Pay at pickup in euro or denar. Cash or card.</dd>
+            </div>
+          </dl>
+          <a class="btn btn-dark" id="mapsLink" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Skopje+International+Airport" data-i18n="airport.maps">Open in maps</a>
+        </div>
+        <div class="map">
+          <iframe id="mapFrame" title="Map of Skopje International Airport" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=21.55%2C41.93%2C21.70%2C42.00&amp;layer=mapnik&amp;marker=41.9616%2C21.6214"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="intro">
+          <p class="kicker" data-i18n="faq.kicker">Questions</p>
+          <h2 data-i18n="faq.title">Before you fly</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary data-i18n="faq.q1">Where do I get the car?</summary>
+            <p data-i18n="faq.a1">In the arrivals hall at Skopje Airport. We hold a sign with your name. The car is in the airport car park, a short walk with us.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q2">What should I bring?</summary>
+            <p data-i18n="faq.a2">Passport or ID, a full driving licence held for at least 1 year, and a card for the deposit. If the licence is not in Latin or Cyrillic, bring an international driving permit.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q3">What is included in the price?</summary>
+            <p data-i18n="faq.a3">Basic insurance (CDW), meet and greet, 300 km per day, and one extra driver. Fuel is full to full. Winter tyres are on the car from 15 November to 15 March. A child seat is free if you ask in the note.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q4">Can I cancel?</summary>
+            <p data-i18n="faq.a4">Yes, free of charge until 24 hours before pickup. Closer than that, one daily rate is kept. If you do not arrive and do not message us, the full rental is charged.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q5">Can I drive outside North Macedonia?</summary>
+            <p data-i18n="faq.a5">Only if we agree before you leave. Cross-border trips are not included in the daily price. Write it in the note and wait for our answer.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q6">Which languages do you use?</summary>
+            <p data-i18n="faq.a6">Macedonian, English, and Turkish, at the desk and in messages.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="intro">
+          <p class="kicker" data-i18n="contact.kicker">Contact</p>
+          <h2 data-i18n="contact.title">Call, or send the flight</h2>
+          <p class="lede" data-i18n="contact.lede">We answer in Macedonian, English, and Turkish.</p>
+        </div>
+        <div class="contact-grid">
+          <a class="contact-card" id="callLink">
+            <strong data-i18n="contact.call">Call</strong>
+            <span id="phoneText"></span>
+          </a>
+          <a class="contact-card" id="waLink" target="_blank" rel="noopener noreferrer">
+            <strong data-i18n="contact.whatsapp">WhatsApp</strong>
+            <span id="waText"></span>
+          </a>
+          <a class="contact-card" id="mailLink">
+            <strong data-i18n="contact.email">Email</strong>
+            <span id="mailText"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <a class="logo" href="#top" aria-label="Mertrent">
+        <img src="assets/logo.svg" alt="" width="36" height="36">
+        <span class="word">mert<span>rent</span></span>
+      </a>
+      <p data-i18n="footer.blurb">Car rental at Skopje Airport. Meet and greet in arrivals.</p>
+      <p data-i18n="footer.photos">Car photos: Wikimedia Commons.</p>
+      <p data-i18n="footer.address">Arrivals hall, Skopje International Airport, 1043 Petrovec, North Macedonia</p>
+      <p data-i18n="footer.rights">© 2026 Mertrent. Skopje Airport.</p>
+      <button type="button" id="footerTerms" data-i18n="book.terms">Rental conditions</button>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <strong id="barText"></strong>
+    <button type="button" class="btn btn-primary" id="barBook" data-i18n="mobile.book">Book</button>
+  </div>
+
+  <dialog id="bookDialog" aria-labelledby="bookTitle">
+    <div class="dlg-head">
+      <h2 id="bookTitle" data-i18n="book.dialogTitle">Book at the airport</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close" data-i18n-aria="book.close">×</button>
+    </div>
+    <div class="dlg-body">
+      <form id="bookForm" novalidate>
+        <div id="formPane">
+          <div class="place-lock">
+            <span data-i18n="book.placeLabel">Pickup and return</span>
+            <strong data-i18n="book.place">Skopje Airport (SKP)</strong>
+          </div>
+          <div class="when">
+            <div class="pair">
+              <label class="field"><span data-i18n="book.pickup">Pickup</span>
+                <input id="dlgPickupDate" type="date" required>
+              </label>
+              <label class="field"><span data-i18n="book.time">Time</span>
+                <input id="dlgPickupTime" type="time" value="10:00">
+              </label>
+            </div>
+            <div class="pair">
+              <label class="field"><span data-i18n="book.return">Return</span>
+                <input id="dlgReturnDate" type="date" required>
+              </label>
+              <label class="field"><span data-i18n="book.time">Time</span>
+                <input id="dlgReturnTime" type="time" value="10:00">
+              </label>
+            </div>
+          </div>
+          <div class="stack">
+            <label class="field"><span data-i18n="book.car">Car</span>
+              <select id="dlgCar"></select>
+            </label>
+          </div>
+          <div id="dlgEstimate" class="estimate" aria-live="polite"></div>
+          <h3 class="subhead" data-i18n="book.driver">Your details</h3>
+          <div class="stack">
+            <label class="field"><span data-i18n="book.name">Full name</span>
+              <input id="driverName" name="name" autocomplete="name" placeholder="Name and surname" data-i18n-placeholder="book.namePh">
+            </label>
+            <div class="two">
+              <label class="field"><span data-i18n="book.phone">Phone</span>
+                <input id="driverPhone" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+389 …" data-i18n-placeholder="book.phonePh">
+              </label>
+              <label class="field"><span data-i18n="book.email">Email</span>
+                <input id="driverEmail" name="email" type="email" autocomplete="email" placeholder="you@email.com" data-i18n-placeholder="book.emailPh">
+              </label>
+            </div>
+            <label class="field"><span data-i18n="book.flight">Flight number</span>
+              <input id="driverFlight" name="flight" autocomplete="off" placeholder="e.g. TK 1065" data-i18n-placeholder="book.flightPh" maxlength="20">
+              <span class="hint" data-i18n="book.flightHint">If the plane is late, we still wait.</span>
+            </label>
+            <label class="field"><span data-i18n="book.notes">Note</span>
+              <textarea id="driverNotes" name="notes" maxlength="500" placeholder="Child seat, late landing…" data-i18n-placeholder="book.notesPh"></textarea>
+            </label>
+            <label class="check">
+              <input id="agree" type="checkbox">
+              <span data-i18n="book.agree">I agree to the rental conditions.</span>
+            </label>
+            <details class="terms-fold">
+              <summary data-i18n="book.terms">Rental conditions</summary>
+              <div class="terms">
+                <p data-i18n="terms.p1">You rent from Mertrent at Skopje Airport. The car is the model you chose, or a similar car in the same class.</p>
+                <p data-i18n="terms.p2">The driver must be at least the age shown on the car and must have held a full licence for 1 year. Bring a passport or ID and a card for the deposit. A licence that is not in Latin or Cyrillic needs an international driving permit.</p>
+                <p data-i18n="terms.p3">The daily price includes basic CDW cover, a meet in arrivals, 300 km per day, and one extra driver. Fuel is full to full. Each extra kilometre is €0.20. Winter tyres are fitted from 15 November to 15 March. A child seat is free when you ask in the note.</p>
+                <p data-i18n="terms.p4">The deposit is held on a card and released when the car returns as agreed. If there is damage, the excess shown on the car can be charged.</p>
+                <p data-i18n="terms.p5">Cancellation is free until 24 hours before pickup. After that, one daily rate is kept. If you do not come and do not message us, the full booking is charged.</p>
+                <p data-i18n="terms.p6">Driving outside North Macedonia needs our written OK first. No smoking in the car. Fines and tolls are paid by the driver. With a flight number, we wait if the plane is late.</p>
+              </div>
+            </details>
+            <p class="err" id="formError" role="alert"></p>
+            <button type="submit" class="btn btn-primary btn-block" data-i18n="book.submit">Prepare request</button>
+          </div>
+        </div>
+        <div id="successPane" hidden>
+          <h3 data-i18n="book.readyTitle">Send this request</h3>
+          <p class="lede" data-i18n="book.readyBody">It is saved on this phone only. Send it by WhatsApp or email and we will confirm.</p>
+          <p class="ref-label" data-i18n="book.reference">Reference</p>
+          <p class="ref" id="refCode" tabindex="-1"></p>
+          <textarea id="summaryText" readonly></textarea>
+          <div class="actions">
+            <a class="btn btn-primary btn-block" id="sendWa" target="_blank" rel="noopener noreferrer" data-i18n="book.whatsapp">Send on WhatsApp</a>
+            <a class="btn btn-dark btn-block" id="sendMail" data-i18n="book.emailBtn">Send by email</a>
+            <button type="button" class="btn btn-line btn-block" id="copyBtn" data-i18n="book.copy">Copy text</button>
+            <button type="button" class="btn btn-line btn-block" id="shareBtn" data-i18n="book.share">Share</button>
+            <button type="button" class="btn btn-line btn-block" data-close data-i18n="book.close">Close</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="termsDialog" aria-labelledby="termsTitle">
+    <div class="dlg-head">
+      <h2 id="termsTitle" data-i18n="book.terms">Rental conditions</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close" data-i18n-aria="book.close">×</button>
+    </div>
+    <div class="dlg-body terms">
+      <p data-i18n="terms.p1">You rent from Mertrent at Skopje Airport. The car is the model you chose, or a similar car in the same class.</p>
+      <p data-i18n="terms.p2">The driver must be at least the age shown on the car and must have held a full licence for 1 year. Bring a passport or ID and a card for the deposit. A licence that is not in Latin or Cyrillic needs an international driving permit.</p>
+      <p data-i18n="terms.p3">The daily price includes basic CDW cover, a meet in arrivals, 300 km per day, and one extra driver. Fuel is full to full. Each extra kilometre is €0.20. Winter tyres are fitted from 15 November to 15 March. A child seat is free when you ask in the note.</p>
+      <p data-i18n="terms.p4">The deposit is held on a card and released when the car returns as agreed. If there is damage, the excess shown on the car can be charged.</p>
+      <p data-i18n="terms.p5">Cancellation is free until 24 hours before pickup. After that, one daily rate is kept. If you do not come and do not message us, the full booking is charged.</p>
+      <p data-i18n="terms.p6">Driving outside North Macedonia needs our written OK first. No smoking in the car. Fines and tolls are paid by the driver. With a flight number, we wait if the plane is late.</p>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p>Mertrent — car rental at Skopje Airport. Enable JavaScript to see the cars and send a request.</p>
+  </noscript>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/cars.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
